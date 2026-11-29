@@ -55,6 +55,11 @@
   .honest p{font-size:14.5px;color:#44403c}
   footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px}
   @media(max-width:840px){.hero,.cols,.stats{grid-template-columns:1fr}}
+  .buy-btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+  .buy-btn.is-soon{background:#a8a29e;cursor:not-allowed}
+  .buy-msg{font-size:12.5px;color:#92400e;text-align:center;margin-top:8px;min-height:18px}
+  .bundle .buy-btn{margin-top:14px;font-size:14px;padding:11px}
+  .bundle .buy-msg{color:#c2410c}
 </style>
 </head>
 <body>
@@ -109,9 +114,10 @@
         <li>"Make it your own" checklist for your portfolio</li>
         <li>Learning-use licence</li>
       </ul>
-      <label class="check"><input type="checkbox"> <span>Add a 1:1 doubt session (+&#8377;100)<small>Optional add-on at checkout: your code, your questions, and deployment help to get the project running and live.</small></span></label>
-      <label class="check"><input type="checkbox"> <span>Add Report, PPT and review <b>(+&#8377;200)</b><small>Optional add-on: a project report and PPT template to learn from and rewrite in your own words, plus mock review / viva practice.</small></span></label>
-      <span class="btn" style="cursor:default">Coming soon</span>
+      <label class="check"><input type="checkbox" data-addon="doubt"> <span>Add a 1:1 doubt session (+&#8377;100)<small>Optional add-on at checkout: your code, your questions, and deployment help to get the project running and live.</small></span></label>
+      <label class="check"><input type="checkbox" data-addon="report"> <span>Add Report, PPT and review <b>(+&#8377;200)</b><small>Optional add-on: a project report and PPT template to learn from and rewrite in your own words, plus mock review / viva practice.</small></span></label>
+      <button type="button" class="btn buy-btn is-soon" data-product="empowerher">Buy now</button>
+      <div class="buy-msg" role="status" aria-live="polite">Payments opening soon. Nothing is charged yet.</div>
       <a class="btn2" href="https://pooja-empowerher.streamlit.app/" target="_blank" rel="noopener">Try the live demo</a><p class="note">The demo is free to try. The kit is a separate learning resource.</p>
     </div>
   </div>
@@ -123,5 +129,7 @@
 </div>
 
 <footer>ProjectKits</footer>
+<script src="store-config.js"></script>
+<script src="store.js"></script>
 </body>
 </html>

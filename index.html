@@ -88,6 +88,11 @@
   .faq-item p{font-size:13.5px;color:#57534e;margin-top:8px}
   footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px}
   @media(max-width:840px){.steps,.kits,.bundles,.custom,.aboutfaq{grid-template-columns:1fr}.hero h1{font-size:32px}.btn.alt{margin-left:0;margin-top:10px}}
+  .buy-btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+  .buy-btn.is-soon{background:#a8a29e;cursor:not-allowed}
+  .buy-msg{font-size:12.5px;color:#92400e;text-align:center;margin-top:8px;min-height:18px}
+  .bundle .buy-btn{margin-top:14px;font-size:14px;padding:11px}
+  .bundle .buy-msg{color:#c2410c}
 </style>
 </head>
 <body>
@@ -213,11 +218,15 @@
       <h3>Starter Bundle</h3>
       <p>All 4 starter kits: Online Retail II, SupplyChain IQ, Travel Loft and EmpowerHER. The full beginner path, SQL to GenAI.</p>
       <span class="price">&#8377;3,499 <s>&#8377;4,396</s></span>
+      <button type="button" class="btn buy-btn is-soon" data-product="bundle-starter">Buy now</button>
+      <div class="buy-msg" role="status" aria-live="polite">Payments opening soon. Nothing is charged yet.</div>
     </div>
     <div class="bundle dark">
       <h3>Everything Bundle</h3>
       <p>All 9 kits, every project on this site, including the advanced ML ones. One purchase, the whole portfolio to learn from.</p>
       <span class="price">&#8377;6,999 <s>&#8377;11,491</s></span>
+      <button type="button" class="btn buy-btn is-soon" data-product="bundle-everything">Buy now</button>
+      <div class="buy-msg" role="status" aria-live="polite">Payments opening soon. Nothing is charged yet.</div>
     </div>
   </div>
 
@@ -295,5 +304,7 @@
 </div>
 
 <footer>ProjectKits &middot; For learning and portfolio use. Credit the original kit, understand your version and follow your institution's rules.</footer>
+<script src="store-config.js"></script>
+<script src="store.js"></script>
 </body>
 </html>
