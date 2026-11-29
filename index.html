@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProjectKits by Pooja J - Learn data and AI by building real projects</title>
+<title>ProjectKits by Pooja J - Skip the confusion, build real data and AI projects</title>
 <style>
   :root{
     --bg:#faf7f1; --card:#ffffff; --ink:#1c1917; --muted:#78716c;
@@ -22,8 +22,9 @@
   .badge{display:inline-block;background:var(--acc-soft);color:var(--acc);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
   .hero h1{font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-0.5px}
   .hero h1 em{font-style:normal;color:var(--acc)}
-  .hero p{max-width:560px;margin:18px auto 26px;color:#57534e;font-size:16px}
+  .hero p{max-width:620px;margin:18px auto 26px;color:#57534e;font-size:16px}
   .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:8px}
+  .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);margin-left:10px}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 54px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
   .step .num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
@@ -60,6 +61,17 @@
   .bundle.dark p{color:#a8a29e}
   .bundle .price{font-size:22px}
   .bundle .price s{font-size:14px}
+  .custom{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+  .custom-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+  .custom-card h3{font-size:19px;margin-bottom:10px}
+  .custom-card p{font-size:14.5px;color:#44403c;margin-bottom:12px}
+  .custom-card li{font-size:14px;color:#44403c;margin-bottom:8px;list-style:none;padding-left:18px;position:relative}
+  .custom-card li:before{content:"\2022";color:var(--acc);position:absolute;left:0}
+  .quote-tag{display:inline-block;background:var(--blue-bg);color:var(--blue-ink);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-top:auto;width:fit-content}
+  .quote{border:2px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:24px 28px;margin-bottom:56px}
+  .quote h3{font-size:17px;margin-bottom:8px}
+  .quote p{font-size:14.5px;color:#44403c;margin-bottom:8px}
+  .quote .soon{margin-top:6px}
   .addon{border:1px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
   .addon h3{font-size:16px;margin-bottom:4px}
   .addon p{font-size:14px;color:#78716c}
@@ -75,28 +87,28 @@
   .faq-item h4{font-size:14.5px;display:flex;justify-content:space-between}
   .faq-item p{font-size:13.5px;color:#57534e;margin-top:8px}
   footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px}
-  @media(max-width:840px){.steps,.kits,.bundles,.aboutfaq{grid-template-columns:1fr}.hero h1{font-size:32px}}
+  @media(max-width:840px){.steps,.kits,.bundles,.custom,.aboutfaq{grid-template-columns:1fr}.hero h1{font-size:32px}.btn.alt{margin-left:0;margin-top:10px}}
 </style>
 </head>
 <body>
 <div class="preview-bar">Preview - this store is not open yet. The name "ProjectKits" is a placeholder; kits and prices may change.</div>
 <header class="top">
   <div class="logo">Project<span>Kits</span> <small>by Pooja J</small></div>
-  <nav><a href="#kits">Kits</a><a href="#bundles">Bundles</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#kits">Kits</a><a href="#bundles">Bundles</a><a href="#custom">Custom work</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <section class="hero">
   <div class="badge">Launch offer: 20% off for the first 10 buyers</div>
-  <h1>Don't just watch tutorials.<br><em>Build the project.</em></h1>
-  <p>Real data analytics, machine learning and AI projects, packaged as learning kits: the code, the data, a written guide and a walkthrough video. You build it yourself and learn every step.</p>
-  <a class="btn" href="#kits">Browse the kits</a>
+  <h1>Skip the confusion. Save weeks.<br><em>Get help when you're stuck.</em></h1>
+  <p>If you can already build these projects on your own, you don't need us. These kits are for everyone else: no time, no idea where to start, or stuck halfway. Every kit comes with clean code, a written guide and a chapter-by-chapter walkthrough video, and a 1:1 doubt session when you need a real person.</p>
+  <a class="btn" href="#kits">Browse the kits</a><a class="btn alt" href="#custom">Customise or build from scratch</a>
 </section>
 
 <div class="wrap">
   <div class="steps">
     <div class="step"><div class="num">1</div><h3>Pick a kit</h3><p>Choose a project that matches your level, from Excel and SQL dashboards to ML and GenAI apps.</p></div>
-    <div class="step"><div class="num">2</div><h3>Build it step by step</h3><p>Follow the guide and walkthrough video. Code is clean and explained, with no API keys hidden inside.</p></div>
-    <div class="step"><div class="num">3</div><h3>Make it your own</h3><p>Every kit has a "make it your own" checklist, so your version is yours. Stuck? Add a doubt session.</p></div>
+    <div class="step"><div class="num">2</div><h3>Build along with the walkthrough</h3><p>A written guide plus a walkthrough video for every chapter. Watch, pause, build along. No skipped steps, no API keys hidden inside.</p></div>
+    <div class="step"><div class="num">3</div><h3>Get help when stuck</h3><p>Add a 1:1 doubt session at checkout and go through your code, questions and deployment on a call. Then use the "make it your own" checklist so your version is yours.</p></div>
   </div>
 
   <h2 class="sec" id="kits">The kits</h2>
@@ -211,8 +223,44 @@
   </div>
 
   <div class="addon">
-    <div><h3>Add a 1:1 doubt session</h3><p>45 minutes on a call. Bring your code and your questions on any kit you bought.</p></div>
+    <div><h3>Optional add-on at checkout: 1:1 doubt session</h3><p>Tick it when you buy any kit. 45 minutes on a call: your code, your questions, and deployment help to get the project running and live.</p></div>
     <span class="price">&#8377;299</span>
+  </div>
+
+  <div class="addon">
+    <div><h3>Optional add-on at checkout: Report, PPT and review</h3><p>A project report and PPT template built around your kit, to learn from and rewrite in your own words, plus a mock project review / viva practice.</p></div>
+    <span class="soon">Price to be set</span>
+  </div>
+
+  <h2 class="sec" id="custom">Need something more specific?</h2>
+  <p class="sub">Beyond the ready-made kits, we also do custom work. Both options are quote-based: the price depends on your project.</p>
+  <div class="custom">
+    <div class="custom-card">
+      <h3>We customise a kit to your needs</h3>
+      <p>Pick any kit on this page and we change it the way you want it.</p>
+      <ul>
+        <li>A different dataset or domain, your college's exact requirements, extra features or a different tech stack.</li>
+        <li>You still get the guide, the walkthrough and doubt-session support for your version.</li>
+        <li>Good fit when a kit is 80% right and you want the last 20% done for you.</li>
+      </ul>
+      <span class="quote-tag">Quote-based: price depends on your changes</span>
+    </div>
+    <div class="custom-card">
+      <h3>We build your project from scratch</h3>
+      <p>Tell us what you want built, and we build the whole thing for you.</p>
+      <ul>
+        <li>You describe the idea and what it needs to do; we scope it with you and build it end to end.</li>
+        <li>You get the full code, an explanation of how it works, and support while you learn it.</li>
+        <li>Good fit when nothing existing comes close to what you need.</li>
+      </ul>
+      <span class="quote-tag">Quote-based: price depends on the project</span>
+    </div>
+  </div>
+
+  <div class="quote">
+    <h3>How to request a quote</h3>
+    <p>There is no order form or contact form on this page yet, and we never collect your details or payment in this preview. When the store opens, this section will tell you exactly how to send us your project idea and get a quote.</p>
+    <span class="soon">Contact and quote requests: coming soon</span>
   </div>
 
   <div class="honest">
@@ -222,6 +270,8 @@
       <li>Your kit includes a learning-use licence: learn from it, change it, put your own version in your portfolio with credit.</li>
       <li>Kits are not sold as ready-made submissions for college assessment. Submitting someone else's work as your own can break your college's rules.</li>
       <li>No marks, grades or pass rates are promised. What you get out depends on the work you put in.</li>
+      <li>Report and PPT templates are learning aids to rewrite in your own words, not ready-made submissions.</li>
+      <li>The same honest rules apply to custom work: customised kits and from-scratch builds are for learning and your portfolio, not for submitting as your own assessed work.</li>
     </ul>
   </div>
 
@@ -235,6 +285,10 @@
       <div class="faq-item">
         <h4>What exactly do I get in a kit?</h4>
         <p>Full source code with no hidden API keys, the dataset (where its licence allows), a written step-by-step guide, a walkthrough video, and a "make it your own" checklist.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Who are these kits for?</h4>
+        <p>For anyone who is stuck, short on time or unsure where to start. If you can already build the project alone, save your money, you don't need a kit.</p>
       </div>
       <div class="faq-item"><h4>I'm a beginner. Where do I start?</h4></div>
       <div class="faq-item"><h4>Can I put my version on my resume or GitHub?</h4></div>
