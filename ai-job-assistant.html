@@ -3,298 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProjectKits by Pooja J - Skip the confusion, build real data and AI projects</title>
+<title>AI Job Application Assistant - ProjectKits by Pooja J</title>
 <style>
   :root{
     --bg:#faf7f1; --card:#ffffff; --ink:#1c1917; --muted:#78716c;
-    --acc:#c2410c; --acc-soft:#ffedd5; --line:#e7e0d6; --green-bg:#dcfce7; --green-ink:#166534;
-    --blue-bg:#dbeafe; --blue-ink:#1e40af; --gray-bg:#f3f0ec;
+    --acc:#c2410c; --acc-soft:#ffedd5; --line:#e7e0d6; --gray-bg:#f3f0ec;
+    --green-ink:#166534;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
   .preview-bar{background:#fef3c7;color:#92400e;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
   header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1060px;margin:0 auto}
   .logo{font-size:20px;font-weight:800}.logo span{color:var(--acc)}
   .logo small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
   nav a{color:#57534e;text-decoration:none;margin-left:22px;font-size:15px}
-  .hero{text-align:center;padding:56px 24px 40px}
-  .badge{display:inline-block;background:var(--acc-soft);color:var(--acc);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
-  .hero h1{font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-0.5px}
-  .hero h1 em{font-style:normal;color:var(--acc)}
-  .hero p{max-width:620px;margin:18px auto 26px;color:#57534e;font-size:16px}
-  .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:8px}
-  .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);margin-left:10px}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 54px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .step .num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-  .step h3{font-size:16px;margin-bottom:6px}
-  .step p{font-size:14px;color:#57534e}
-  h2.sec{font-size:26px;font-weight:800;margin-bottom:6px}
-  p.sub{color:var(--muted);font-size:15px;margin-bottom:24px}
-  .kits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px}
-  .kit{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .kit .shot{height:150px;overflow:hidden;background:#f0ece5}
-  .kit .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-  .kit .tile{height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;letter-spacing:1px}
-  .t-blue{background:#dbe4f0;color:#1e3a5f}.t-pink{background:#fce7f3;color:#9d174d}
-  .t-lilac{background:#e0e7ff;color:#3730a3}.t-mint{background:#d1fae5;color:#065f46}
-  .t-sand{background:#fef3c7;color:#92400e}.t-rose{background:#ffe4e6;color:#9f1239}
-  .kit .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .wrap{max-width:1060px;margin:0 auto;padding:10px 24px 0}
+  .crumb{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+  .crumb a{color:var(--acc);text-decoration:none}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;margin-bottom:26px}
+  .hero img{width:100%;border-radius:14px;border:1px solid var(--line)}
+  .tile-shot{min-height:220px;border-radius:14px;border:1px solid var(--line);background:#e0e7ff;color:#3730a3;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:30px;font-weight:800}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gray-bg);color:#57534e}
-  .tag.green{background:var(--green-bg);color:var(--green-ink)}
-  .tag.blue{background:var(--blue-bg);color:var(--blue-ink)}
   .tag.orange{background:var(--acc-soft);color:var(--acc)}
-  .kit h3{font-size:16px;margin-bottom:6px}
-  .kit p{font-size:13.5px;color:#57534e;flex:1}
-  .kit .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-  .price{font-size:17px;font-weight:800}
-  .price s{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
-  .view{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 16px;border-radius:7px}
-  .soon{display:inline-block;background:#fff7ed;color:#c2410c;border:1px dashed #fdba74;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px}
-  .bundles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-  .bundle{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-  .bundle.dark{background:var(--ink);color:#faf7f1}
-  .bundle h3{font-size:18px;margin-bottom:8px}
-  .bundle p{font-size:14px;color:#78716c;margin-bottom:18px}
-  .bundle.dark p{color:#a8a29e}
-  .bundle .price{font-size:22px}
-  .bundle .price s{font-size:14px}
-  .custom{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-  .custom-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
-  .custom-card h3{font-size:19px;margin-bottom:10px}
-  .custom-card p{font-size:14.5px;color:#44403c;margin-bottom:12px}
-  .custom-card li{font-size:14px;color:#44403c;margin-bottom:8px;list-style:none;padding-left:18px;position:relative}
-  .custom-card li:before{content:"\2022";color:var(--acc);position:absolute;left:0}
-  .quote-tag{display:inline-block;background:var(--blue-bg);color:var(--blue-ink);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-top:auto;width:fit-content}
-  .quote{border:2px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:24px 28px;margin-bottom:56px}
-  .quote h3{font-size:17px;margin-bottom:8px}
-  .quote p{font-size:14.5px;color:#44403c;margin-bottom:8px}
-  .quote .soon{margin-top:6px}
-  .addon{border:1px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
-  .addon h3{font-size:16px;margin-bottom:4px}
-  .addon p{font-size:14px;color:#78716c}
-  .addon .price{font-size:20px}
-  .honest{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:56px}
-  .honest h3{font-size:18px;margin-bottom:14px}
-  .honest li{font-size:14.5px;color:#44403c;margin-bottom:8px;list-style:none;padding-left:18px;position:relative}
-  .honest li:before{content:"\2022";color:var(--acc);position:absolute;left:0}
-  .aboutfaq{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:56px}
-  .about h2{font-size:22px;margin-bottom:12px}
-  .about p{font-size:14.5px;color:#44403c;margin-bottom:12px}
-  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:12px}
-  .faq-item h4{font-size:14.5px;display:flex;justify-content:space-between}
-  .faq-item p{font-size:13.5px;color:#57534e;margin-top:8px}
+  .hero h1{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:12px}
+  .hero .sub{font-size:15px;color:#57534e}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{font-size:20px;display:block}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  h2.sec{font-size:22px;font-weight:800;margin:8px 0 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:20px;margin-bottom:40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:16px;margin-bottom:14px}
+  .card li{font-size:14px;color:#44403c;margin-bottom:10px;list-style:none;padding-left:18px;position:relative}
+  .card li:before{content:"\2022";color:var(--acc);position:absolute;left:0}
+  .buy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;height:fit-content}
+  .buy .price{font-size:26px;font-weight:800}
+  .buy .price s{color:var(--muted);font-weight:500;font-size:15px;margin-left:6px}
+  .buy .offer{color:var(--green-ink);font-size:13px;font-weight:600;margin:4px 0 14px}
+  .buy li{font-size:13.5px;color:#44403c;list-style:none;margin-bottom:9px;padding-left:22px;position:relative}
+  .buy li:before{content:"\2713";color:var(--green-ink);font-weight:700;position:absolute;left:0}
+  .btn{display:block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:9px;text-align:center;margin-top:16px}
+  .btn2{display:block;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;padding:11px;border-radius:9px;text-align:center;margin-top:10px}
+  .buy .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+  .check{display:flex;gap:10px;align-items:flex-start;background:#fff7ed;border:1px dashed #fdba74;border-radius:9px;padding:12px 14px;margin-top:14px;font-size:13.5px;font-weight:600;cursor:pointer}
+  .check input{margin-top:3px;accent-color:#c2410c;width:15px;height:15px;flex:none}
+  .check small{display:block;font-weight:500;color:#78716c;font-size:12.5px;margin-top:3px}
+  .honest{border:1px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:24px 28px;margin-bottom:44px}
+  .honest h3{font-size:16px;margin-bottom:8px;color:var(--acc)}
+  .honest p{font-size:14.5px;color:#44403c}
   footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px}
-  @media(max-width:840px){.steps,.kits,.bundles,.custom,.aboutfaq{grid-template-columns:1fr}.hero h1{font-size:32px}.btn.alt{margin-left:0;margin-top:10px}}
+  @media(max-width:840px){.hero,.cols,.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="preview-bar">Preview - this store is not open yet. The name "ProjectKits" is a placeholder; kits and prices may change.</div>
 <header class="top">
   <div class="logo">Project<span>Kits</span> <small>by Pooja J</small></div>
-  <nav><a href="#kits">Kits</a><a href="#bundles">Bundles</a><a href="#custom">Custom work</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="index.html#kits">Kits</a><a href="index.html#bundles">Bundles</a><a href="index.html#faq">FAQ</a></nav>
 </header>
 
-<section class="hero">
-  <div class="badge">Preview pricing - store is not open yet</div>
-  <h1>Skip the confusion. Save weeks.<br><em>Get help when you're stuck.</em></h1>
-  <p>If you can already build these projects on your own, you don't need us. These kits are for everyone else: no time, no idea where to start, or stuck halfway. Every kit comes with clean code, a written guide and a chapter-by-chapter walkthrough video, and a 1:1 doubt session when you need a real person.</p>
-  <a class="btn" href="#kits">Browse the kits</a><a class="btn alt" href="#custom">Customise or build from scratch</a>
-</section>
-
 <div class="wrap">
-  <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Pick a kit</h3><p>Choose a project that matches your level, from Excel and SQL dashboards to ML and GenAI apps.</p></div>
-    <div class="step"><div class="num">2</div><h3>Watch the video and learn about it</h3><p>Follow the walkthrough video to understand how the project works, step by step. Pause, explore the code and learn as you go.</p></div>
-    <div class="step"><div class="num">3</div><h3>Make it yours</h3><p>Use the "make it your own" checklist to build a version you understand. Add a 1:1 doubt session at checkout if you want help with questions or deployment.</p></div>
-  </div>
+  <div class="crumb"><a href="index.html#kits">All kits</a> &rsaquo; AI Job Application Assistant</div>
 
-  <h2 class="sec" id="kits">The kits</h2>
-  <p class="sub">Nine projects from a working portfolio. Starter kits are the easiest way in.</p>
-  <div class="kits">
-
-    <div class="kit">
-      <div class="shot"><img src="https://jpoojaj.github.io/img/retail.jpg" alt="Online Retail II sales dashboard"></div>
-      <div class="body">
-        <div class="tags"><span class="tag green">Starter kit</span><span class="tag">SQL + Excel</span></div>
-        <h3>Online Retail II Sales Analytics</h3>
-        <p>Clean 1.07M real transactions in SQL, segment customers with RFM and find where revenue really comes from.</p>
-        <div class="row"><span class="price">&#8377;1,099</span><a class="view" href="online-retail.html">View kit</a></div>
+  <div class="hero">
+    <div class="tile-shot">AI Job Application Assistant</div>
+    <div>
+      <div class="tags"><span class="tag orange">GenAI + NLP</span><span class="tag">Streamlit</span></div>
+      <h1>AI Job Application Assistant</h1>
+      <p class="sub">Scores resume-to-job fit and writes tailored resume bullets and cover letters. The fit score works without an API key; LLM-assisted writing needs a configured provider.</p>
+      <div class="stats">
+        <div class="stat"><b>0–100</b><span>resume fit score</span></div>
+        <div class="stat"><b>3</b><span>LLM providers supported</span></div>
+        <div class="stat"><b>No key</b><span>fit score works without an API key</span></div>
+        <div class="stat"><b>Resume</b><span>tailored bullets and cover letters</span></div>
       </div>
-    </div>
-
-    <div class="kit">
-      <div class="shot"><img src="https://jpoojaj.github.io/img/supplychain.jpg" alt="SupplyChain IQ dashboard"></div>
-      <div class="body">
-        <div class="tags"><span class="tag green">Starter kit</span><span class="tag">Dashboards</span></div>
-        <h3>SupplyChain IQ</h3>
-        <p>Work out why 54.8% of 180K orders arrived late: shipping-mode and region analysis, risk heatmap and a prediction model.</p>
-        <div class="row"><span class="price">&#8377;1,099</span><a class="view" href="supplychain-iq.html">View kit</a></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="tile t-blue">TL</div>
-      <div class="body">
-        <div class="tags"><span class="tag green">Starter kit</span><span class="tag blue">with Prakruthi</span><span class="tag">Web app</span></div>
-        <h3>Travel Loft</h3>
-        <p>An AI trip planner that builds day-by-day itineraries around a budget and group size, with no paid map APIs.</p>
-        <div class="row"><span class="price">&#8377;1,099</span><span class="soon">Coming soon - pending Prakruthi's ok</span></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="tile t-pink">EH</div>
-      <div class="body">
-        <div class="tags"><span class="tag green">Starter kit</span><span class="tag">GenAI</span></div>
-        <h3>EmpowerHER</h3>
-        <p>A multilingual AI support app for women: legal rights, safety, wellness and career guidance in 8 languages.</p>
-        <div class="row"><span class="price">&#8377;1,099</span><a class="view" href="empowerher.html">View kit</a></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="tile t-lilac">BB</div>
-      <div class="body">
-        <div class="tags"><span class="tag">GenAI</span><span class="tag">Streamlit</span></div>
-        <h3>BizBrain AI</h3>
-        <p>An AI workspace with chat, writing help, PDF summaries, CSV analysis and OCR, powered by Google Gemini.</p>
-        <div class="row"><span class="price">&#8377;1,299</span><a class="view" href="bizbrain-ai.html">View kit</a></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="tile t-mint">JA</div>
-      <div class="body">
-        <div class="tags"><span class="tag">GenAI</span><span class="tag">LLMs</span></div>
-        <h3>AI Job Application Assistant</h3>
-        <p>Scores resume-to-job fit from 0 to 100 and writes tailored resume bullets and cover letters. The fit score works with no API key.</p>
-        <div class="row"><span class="price">&#8377;1,299</span><a class="view" href="ai-job-assistant.html">View kit</a></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="shot"><img src="https://jpoojaj.github.io/img/fraudscope.jpg" alt="FraudScope fraud investigation dashboard"></div>
-      <div class="body">
-        <div class="tags"><span class="tag">SQL + ML</span><span class="tag orange">Best seller</span></div>
-        <h3>FraudScope: Banking Fraud Investigation</h3>
-        <p>Hunt fraud in 6.36M transactions with SQL, a gradient-boosting risk model, an Excel investigation workbook and a dashboard.</p>
-        <div class="row"><span class="price">&#8377;1,499</span><a class="view" href="fraudscope.html">View kit</a></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="tile t-sand">TM</div>
-      <div class="body">
-        <div class="tags"><span class="tag">Machine learning</span><span class="tag blue">with Prakruthi</span></div>
-        <h3>Real-Time Transaction Monitoring</h3>
-        <p>Train a Random Forest to spot fraud in 6.36M transactions, read ROC curves and score transactions by hand.</p>
-        <div class="row"><span class="price">&#8377;1,499</span><span class="soon">Coming soon - pending Prakruthi's ok</span></div>
-      </div>
-    </div>
-
-    <div class="kit">
-      <div class="tile t-rose">HD</div>
-      <div class="body">
-        <div class="tags"><span class="tag">Advanced ML</span><span class="tag blue">with Prakruthi</span></div>
-        <h3>Heart Disease Prediction System</h3>
-        <p>A transformer model with a stacking ensemble and genetic-algorithm feature selection, served as a Streamlit app.</p>
-        <div class="row"><span class="price">&#8377;1,499</span><span class="soon">Coming soon - pending Prakruthi's ok</span></div>
-      </div>
-    </div>
-
-  </div>
-
-  <h2 class="sec" id="bundles">Bundles</h2>
-  <p class="sub"></p>
-  <div class="bundles">
-    <div class="bundle">
-      <h3>Starter Bundle</h3>
-      <p>All 4 starter kits: Online Retail II, SupplyChain IQ, Travel Loft and EmpowerHER. The full beginner path, SQL to GenAI.</p>
-      <span class="price">&#8377;3,499 <s>&#8377;4,396</s></span>
-    </div>
-    <div class="bundle dark">
-      <h3>Everything Bundle</h3>
-      <p>All 9 kits, every project on this site, including the advanced ML ones. One purchase, the whole portfolio to learn from.</p>
-      <span class="price">&#8377;6,999 <s>&#8377;11,491</s></span>
     </div>
   </div>
 
-  <div class="addon">
-    <div><h3>Optional add-on at checkout: 1:1 doubt session</h3><p>Tick it when you buy any kit. 45 minutes on a call: your code, your questions, and deployment help to get the project running and live.</p></div>
-    <span class="price">&#8377;299</span>
-  </div>
-
-  <div class="addon">
-    <div><h3>Optional add-on at checkout: Report, PPT and review</h3><p>A project report and PPT template built around your kit, to learn from and rewrite in your own words, plus a mock project review / viva practice.</p></div>
-    <span class="soon">Price to be set</span>
-  </div>
-
-  <h2 class="sec" id="custom">Need something more specific?</h2>
-  <p class="sub">Beyond the ready-made kits, we also do custom work. Both options are quote-based: the price depends on your project.</p>
-  <div class="custom">
-    <div class="custom-card">
-      <h3>We customise a kit to your needs</h3>
-      <p>Pick any kit on this page and we change it the way you want it.</p>
+  <h2 class="sec">What you will build</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>The project</h3>
       <ul>
-        <li>A different dataset or domain, your college's exact requirements, extra features or a different tech stack.</li>
-        <li>You still get the guide, the walkthrough and doubt-session support for your version.</li>
-        <li>Good fit when a kit is 80% right and you want the last 20% done for you.</li>
+        <li>Explore the resume-to-job fit score and the assistant workflow for tailoring application materials.</li>
+        <li>The fit score works without an API key. LLM-assisted resume bullets and cover letters need an API provider configured.</li>
+        <li>Review and edit any generated application text yourself. Learn the workflow and verify claims before using them.</li>
+        
       </ul>
-      <span class="quote-tag">Quote-based: price depends on your changes</span>
     </div>
-    <div class="custom-card">
-      <h3>We build your project from scratch</h3>
-      <p>Tell us what you want built, and we build the whole thing for you.</p>
+    <div class="card">
+      <h3>Explore the project</h3>
       <ul>
-        <li>You describe the idea and what it needs to do; we scope it with you and build it end to end.</li>
-        <li>You get the full code, an explanation of how it works, and support while you learn it.</li>
-        <li>Good fit when nothing existing comes close to what you need.</li>
+        <li>Try the live demo and review the public code before you buy.</li>
+        <li>Follow the walkthrough and written guide at your own pace.</li>
+        <li>Build and understand your own version for learning and portfolio use.</li>
       </ul>
-      <span class="quote-tag">Quote-based: price depends on the project</span>
     </div>
-  </div>
-
-  <div class="quote">
-    <h3>How to request a quote</h3>
-    <p>There is no order form or contact form on this page yet, and we never collect your details or payment in this preview. When the store opens, this section will tell you exactly how to send us your project idea and get a quote.</p>
-    <span class="soon">Contact and quote requests: coming soon</span>
+    <div class="buy">
+      <div class="price">&#8377;1,299</div>
+      <div class="offer">Preview pricing - store is not open yet</div>
+      <ul>
+        <li>Clean, commented project code</li>
+        <li>Project files and learning materials, as described on this preview page</li>
+        <li>Step-by-step written guide (PDF)</li>
+        <li>Walkthrough video, chapter by chapter</li>
+        <li>"Make it your own" checklist for your portfolio</li>
+        <li>Learning-use licence</li>
+      </ul>
+      <label class="check"><input type="checkbox"> <span>Add a 1:1 doubt session (+&#8377;299)<small>Optional add-on at checkout: your code, your questions, and deployment help to get the project running and live.</small></span></label>
+      <div class="check"><span>Add Report, PPT and review <b>· Price to be set</b><small>Optional add-on: a project report and PPT template to learn from and rewrite in your own words, plus mock review / viva practice.</small></span></div>
+      <span class="btn" style="cursor:default">Coming soon</span>
+      <p class="note">Try the live demo before you buy.</p>
+    </div>
   </div>
 
   <div class="honest">
-    <h3>Why buy our kits?</h3>
-    <ul>
-      <li>Learn from real projects with live demos on Pooja's portfolio. Try a demo free before you buy.</li>
-      <li>Work with real datasets, including a 6.36 million transaction fraud dataset.</li>
-      <li>Get clean, commented code, a written guide and a chapter-by-chapter walkthrough video.</li>
-      <li>Add an optional 1:1 doubt session at checkout for help with your questions and deployment.</li>
-      <li>Made by a data analyst who built and deployed these projects.</li>
-    </ul>
-  </div>
-
-  <div class="aboutfaq" id="about">
-    <div class="about">
-      <h2>Made by Pooja J</h2>
-      <p>Data analyst and aspiring ML engineer from Bengaluru. B.E. in Computer Science and Business Systems (2026), six months as a Data Analyst Intern at BDreamz Global Solutions, and 9 live projects used by real visitors. Three kits are team projects built with Prakruthi, and her credit stays on them.</p>
-      <p>Every kit is a project that is already live and public, so you can try the real app before you buy.</p>
-    </div>
-    <div id="faq">
-      <div class="faq-item">
-        <h4>What exactly do I get in a kit?</h4>
-        <p>Full source code with no hidden API keys, the dataset (where its licence allows), a written step-by-step guide, a walkthrough video, and a "make it your own" checklist.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Who are these kits for?</h4>
-        <p>For anyone who is stuck, short on time or unsure where to start. If you can already build the project alone, save your money, you don't need a kit.</p>
-      </div>
-      <div class="faq-item"><h4>I'm a beginner. Where do I start?</h4><p>Start with a Starter kit. Watch the walkthrough video to learn how it works, and add a 1:1 doubt session at checkout if you want help with questions or deployment.</p></div>
-      <div class="faq-item"><h4>Can I put my version on my resume or GitHub?</h4><p>Yes, if you build and understand your own version. Credit the original kit and be ready to explain your work in interviews. Don't present it as a project you built alone from scratch.</p></div>
-    </div>
+    <h3>The honest bit</h3>
+    <p>This kit is for learning and portfolio use, not a ready-made college submission. Build and understand your own version, credit the original project, and follow your institution's rules. Do not present it as work you did alone from scratch. No marks or grades are promised.</p>
   </div>
 </div>
 
-<footer>ProjectKits by Pooja J &middot; Bengaluru, India &middot; For learning and portfolio use. Credit the original kit, understand your version and follow your institution's rules.</footer>
+<footer>ProjectKits by Pooja J &middot; Bengaluru, India</footer>
 </body>
 </html>
