@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Job Application Assistant - ProjectKits by Pooja J</title>
+<style>
+  :root{
+    --bg:#faf7f1; --card:#ffffff; --ink:#1c1917; --muted:#78716c;
+    --acc:#c2410c; --acc-soft:#ffedd5; --line:#e7e0d6; --gray-bg:#f3f0ec;
+    --green-ink:#166534;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .preview-bar{background:#fef3c7;color:#92400e;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1060px;margin:0 auto}
+  .logo{font-size:20px;font-weight:800}.logo span{color:var(--acc)}
+  .logo small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+  nav a{color:#57534e;text-decoration:none;margin-left:22px;font-size:15px}
+  .wrap{max-width:1060px;margin:0 auto;padding:10px 24px 0}
+  .crumb{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+  .crumb a{color:var(--acc);text-decoration:none}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;margin-bottom:26px}
+  .hero img{width:100%;border-radius:14px;border:1px solid var(--line)}
+  .tile-shot{min-height:220px;border-radius:14px;border:1px solid var(--line);background:#e0e7ff;color:#3730a3;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:30px;font-weight:800}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gray-bg);color:#57534e}
+  .tag.orange{background:var(--acc-soft);color:var(--acc)}
+  .hero h1{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:12px}
+  .hero .sub{font-size:15px;color:#57534e}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{font-size:20px;display:block}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  h2.sec{font-size:22px;font-weight:800;margin:8px 0 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:20px;margin-bottom:40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:16px;margin-bottom:14px}
+  .card li{font-size:14px;color:#44403c;margin-bottom:10px;list-style:none;padding-left:18px;position:relative}
+  .card li:before{content:"\2022";color:var(--acc);position:absolute;left:0}
+  .buy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;height:fit-content}
+  .buy .price{font-size:26px;font-weight:800}
+  .buy .price s{color:var(--muted);font-weight:500;font-size:15px;margin-left:6px}
+  .buy .offer{color:var(--green-ink);font-size:13px;font-weight:600;margin:4px 0 14px}
+  .buy li{font-size:13.5px;color:#44403c;list-style:none;margin-bottom:9px;padding-left:22px;position:relative}
+  .buy li:before{content:"\2713";color:var(--green-ink);font-weight:700;position:absolute;left:0}
+  .btn{display:block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:9px;text-align:center;margin-top:16px}
+  .btn2{display:block;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;padding:11px;border-radius:9px;text-align:center;margin-top:10px}
+  .buy .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+  .check{display:flex;gap:10px;align-items:flex-start;background:#fff7ed;border:1px dashed #fdba74;border-radius:9px;padding:12px 14px;margin-top:14px;font-size:13.5px;font-weight:600;cursor:pointer}
+  .check input{margin-top:3px;accent-color:#c2410c;width:15px;height:15px;flex:none}
+  .check small{display:block;font-weight:500;color:#78716c;font-size:12.5px;margin-top:3px}
+  .honest{border:1px dashed #fdba74;background:#fff7ed;border-radius:14px;padding:24px 28px;margin-bottom:44px}
+  .honest h3{font-size:16px;margin-bottom:8px;color:var(--acc)}
+  .honest p{font-size:14.5px;color:#44403c}
+  footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px}
+  @media(max-width:840px){.hero,.cols,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="preview-bar">Preview - this store is not open yet. The name "ProjectKits" is a placeholder; kits and prices may change.</div>
+<header class="top">
+  <div class="logo">Project<span>Kits</span> <small>by Pooja J</small></div>
+  <nav><a href="index.html#kits">Kits</a><a href="index.html#bundles">Bundles</a><a href="index.html#faq">FAQ</a></nav>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="index.html#kits">All kits</a> &rsaquo; AI Job Application Assistant</div>
+
+  <div class="hero">
+    <div class="tile-shot">AI Job Application Assistant</div>
+    <div>
+      <div class="tags"><span class="tag orange">GenAI + NLP</span><span class="tag">Streamlit</span></div>
+      <h1>AI Job Application Assistant</h1>
+      <p class="sub">Scores resume-to-job fit and writes tailored resume bullets and cover letters. The fit score works without an API key; LLM-assisted writing needs a configured provider.</p>
+      <div class="stats">
+        <div class="stat"><b>0–100</b><span>resume fit score</span></div>
+        <div class="stat"><b>3</b><span>LLM providers supported</span></div>
+        <div class="stat"><b>No key</b><span>fit score works without an API key</span></div>
+        <div class="stat"><b>Resume</b><span>tailored bullets and cover letters</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">What you will build</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>The project</h3>
+      <ul>
+        <li>Explore the resume-to-job fit score and the assistant workflow for tailoring application materials.</li>
+        <li>The fit score works without an API key. LLM-assisted resume bullets and cover letters need an API provider configured.</li>
+        <li>Review and edit any generated application text yourself. Learn the workflow and verify claims before using them.</li>
+        <li>Learn from the written guide and walkthrough, then build a version you understand.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Explore the project</h3>
+      <ul>
+        <li>Try the live demo and review the public code before you buy.</li>
+        <li>Follow the walkthrough and written guide at your own pace.</li>
+        <li>Build and understand your own version for learning and portfolio use.</li>
+      </ul>
+    </div>
+    <div class="buy">
+      <div class="price">&#8377;1,299</div>
+      <div class="offer">Preview pricing - store is not open yet</div>
+      <ul>
+        <li>Clean, commented project code</li>
+        <li>Project files and learning materials, as described on this preview page</li>
+        <li>Step-by-step written guide (PDF)</li>
+        <li>Walkthrough video, chapter by chapter</li>
+        <li>"Make it your own" checklist for your portfolio</li>
+        <li>Learning-use licence</li>
+      </ul>
+      <label class="check"><input type="checkbox"> <span>Add a 1:1 doubt session (+&#8377;299)<small>Optional add-on at checkout: your code, your questions, and deployment help to get the project running and live.</small></span></label>
+      <label class="check"><input type="checkbox"> <span>Add Report, PPT and review<small>Optional add-on at checkout: a project report and PPT template built around this kit, to learn from and rewrite in your own words, plus a mock project review / viva practice. Price to be set.</small></span></label>
+      <a class="btn" href="#">Get the kit</a>
+      <p class="note">Try the live demo before you buy.</p>
+    </div>
+  </div>
+
+  <div class="honest">
+    <h3>The honest bit</h3>
+    <p>This kit is for learning and portfolio use, not a ready-made college submission. Build and understand your own version, credit the original project, and follow your institution's rules. Do not present it as work you did alone from scratch. No marks or grades are promised.</p>
+  </div>
+</div>
+
+<footer>ProjectKits by Pooja J &middot; Bengaluru, India</footer>
+</body>
+</html>
