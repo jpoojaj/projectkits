@@ -33,3 +33,25 @@ window.STORE_CONFIG = {
     "bundle-everything":      { name: "Everything Bundle",                 price: 6999, links: { kit: "https://docs.google.com/forms/d/e/1FAIpQLScKqFPSfiaE3hiuKUPUtGs3I3p-gKYA1S4pmld5Or0Y327iuQ/viewform?usp=pp_url&entry.2089768854=Everything+Bundle%2C+all+9+kits+%28Rs+6%2C999%29" } }
   }
 };
+
+/* BUILD YOUR OWN BUNDLE (homepage). Change the discount tiers, the cap or the form link here.
+   tiers: the highest "min" that the number of ticked kits reaches is used (percent off the sum of kit prices).
+   cap: the bundle total is never above this (the Everything Bundle price).
+   labels: the exact option text on the order form for each kit, so the kit gets pre-ticked. */
+window.STORE_CONFIG.builder = {
+  tiers: [ { min: 2, pct: 10 }, { min: 3, pct: 15 }, { min: 4, pct: 20 } ],
+  cap: 6999,
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScKqFPSfiaE3hiuKUPUtGs3I3p-gKYA1S4pmld5Or0Y327iuQ/viewform?usp=pp_url",
+  kitField: "entry.2089768854",
+  labels: {
+    "online-retail": "Online Retail II Sales Analytics (Rs 1,099)",
+    "supplychain-iq": "SupplyChain IQ (Rs 1,099)",
+    "travel-loft": "Travel Loft (Rs 1,099)",
+    "empowerher": "EmpowerHER (Rs 1,099)",
+    "bizbrain-ai": "BizBrain AI (Rs 1,299)",
+    "ai-job-assistant": "AI Job Application Assistant (Rs 1,299)",
+    "fraudscope-kit": "FraudScope: Banking Fraud Investigation (Rs 1,499)",
+    "transaction-monitoring": "Real-Time Transaction Monitoring (Rs 1,499)",
+    "heart-disease": "Heart Disease Prediction System (Rs 1,499)"
+  }
+};
