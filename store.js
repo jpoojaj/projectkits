@@ -25,10 +25,11 @@
 
     function render() {
       var s = state();
-      btn.textContent = "Buy now \u00B7 " + inr(s.total);
+      var isForm = /docs\.google\.com\/forms/.test(s.url);
+      btn.textContent = (isForm ? "Order now \u00B7 " : "Buy now \u00B7 ") + inr(s.total);
       btn.classList.toggle("is-soon", !s.url);
       btn.setAttribute("aria-disabled", s.url ? "false" : "true");
-      if (note) note.textContent = s.url ? "" : "Payments opening soon. Nothing is charged yet.";
+      if (note) note.textContent = !s.url ? "Payments opening soon. Nothing is charged yet." : isForm ? "Opens our order form. Nothing is charged there; we message you the payment details." : "";
     }
 
     btn.addEventListener("click", function () {
