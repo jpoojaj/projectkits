@@ -43,3 +43,44 @@
 
   document.querySelectorAll(".buy-btn").forEach(setup);
 })();
+
+/* Build-your-own bundle */
+(function () {
+  var cfg = window.STORE_CONFIG, b = cfg && cfg.builder, root = document.getElementById("bundle-builder");
+  if (!b || !root) return;
+  var inr = function (n) { return "\u20B9" + Number(n).toLocaleString("en-IN"); };
+  var list = root.querySelector(".bb-list"), totalEl = root.querySelector(".bb-total"), saveEl = root.querySelector(".bb-save"), btn = root.querySelector(".bb-btn"), hint = root.querySelector(".bb-hint");
+  var keys = Object.keys(b.labels);
+  keys.forEach(function (k) {
+    var p = cfg.products[k]; if (!p) return;
+    var l = document.createElement("label"); l.className = "bb-item";
+    l.innerHTML = '<input type="checkbox" value="' + k + '"> <span class="bb-name"></span> <b></b>';
+    l.querySelector(".bb-name").textContent = p.name; l.querySelector("b").textContent = inr(p.price);
+    list.appendChild(l);
+  });
+  function calc() {
+    var picked = [].slice.call(list.querySelectorAll("input:checked")).map(function (i) { return i.value; });
+    var sum = picked.reduce(function (a, k) { return a + cfg.products[k].price; }, 0);
+    var pct = 0; b.tiers.forEach(function (t) { if (picked.length >= t.min && t.pct > pct) pct = t.pct; });
+    var total = Math.round(sum * (100 - pct) / 100);
+    if (total > b.cap) total = b.cap;
+    return { picked: picked, sum: sum, pct: pct, total: total };
+  }
+  function render() {
+    var r = calc();
+    if (!r.picked.length) { totalEl.textContent = inr(0); saveEl.textContent = ""; btn.classList.add("is-soon"); hint.textContent = "Tick the kits you want. The more you pick, the bigger the discount."; return; }
+    totalEl.textContent = inr(r.total);
+    var saved = r.sum - r.total;
+    saveEl.textContent = saved > 0 ? "You save " + inr(saved) + (r.pct ? " (" + r.pct + "% off)" : "") + ", instead of " + inr(r.sum) : "";
+    btn.classList.remove("is-soon");
+    var next = null; b.tiers.slice().sort(function (a, c) { return a.min - c.min; }).forEach(function (t) { if (!next && t.min > r.picked.length) next = t; });
+    hint.textContent = next ? "Add " + (next.min - r.picked.length) + " more for " + next.pct + "% off." : "Best discount applied.";
+    btn.textContent = "Order now \u00B7 " + inr(r.total);
+  }
+  btn.addEventListener("click", function () {
+    var r = calc(); if (!r.picked.length) { hint.textContent = "Tick at least one kit first."; return; }
+    var u = b.formUrl; r.picked.forEach(function (k) { u += "&" + b.kitField + "=" + encodeURIComponent(b.labels[k]).replace(/%20/g, "+"); });
+    window.open(u, "_blank", "noopener");
+  });
+  list.addEventListener("change", render); render();
+})();
