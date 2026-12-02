@@ -25,7 +25,7 @@
 
     function render() {
       var s = state();
-      var isForm = /docs\.google\.com\/forms/.test(s.url);
+      var isForm = /(docs\.google\.com\/forms|tally\.so\/r\/)/.test(s.url);
       btn.textContent = (isForm ? "Order now \u00B7 " : "Buy now \u00B7 ") + inr(s.total);
       btn.classList.toggle("is-soon", !s.url);
       btn.setAttribute("aria-disabled", s.url ? "false" : "true");
@@ -79,8 +79,7 @@
   }
   btn.addEventListener("click", function () {
     var r = calc(); if (!r.picked.length) { hint.textContent = "Tick at least one kit first."; return; }
-    var u = b.formUrl; r.picked.forEach(function (k) { u += "&" + b.kitField + "=" + encodeURIComponent(b.labels[k]).replace(/%20/g, "+"); });
-    window.open(u, "_blank", "noopener");
+    var u = b.formUrl + "?" + b.kitField + "=" + encodeURIComponent(r.picked.map(function (k) { return b.labels[k]; }).join(", ")); window.open(u, "_blank", "noopener");
   });
   list.addEventListener("change", render); render();
 })();
