@@ -88,6 +88,18 @@
   .faq-item p{font-size:13.5px;color:#57534e;margin-top:8px}
   footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px}
   @media(max-width:840px){.steps,.kits,.bundles,.custom,.aboutfaq{grid-template-columns:1fr}.hero h1{font-size:32px}.btn.alt{margin-left:0;margin-top:10px}}
+  .bb{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:24px;margin-bottom:20px}
+  .bb h3{font-size:19px;margin-bottom:6px}
+  .bb p{font-size:14px;color:#78716c;margin-bottom:14px}
+  .bb-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-bottom:16px}
+  .bb-item{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+  .bb-item .bb-name{flex:1}
+  .bb-sum{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .bb-total{font-size:26px;font-weight:800}
+  .bb-save{font-size:13.5px;color:var(--green-ink);font-weight:600}
+  .bb-hint{font-size:13px;color:#92400e;margin-top:8px}
+  .bb-btn.is-soon{background:#a8a29e}
+  @media(max-width:840px){.bb-list{grid-template-columns:1fr}}
   .buy-btn{width:100%;border:0;cursor:pointer;font-family:inherit}
   .buy-btn.is-soon{background:#a8a29e;cursor:not-allowed}
   .buy-msg{font-size:12.5px;color:#92400e;text-align:center;margin-top:8px;min-height:18px}
@@ -230,6 +242,14 @@
     </div>
   </div>
 
+  <div class="bb" id="bundle-builder">
+    <h3>Build your own bundle</h3>
+    <p>Pick the kits you want. Each kit keeps its own price, and the more kits you add, the more you save: 10% off for 2 kits, 15% off for 3, 20% off for 4 or more. A custom bundle never costs more than the Everything Bundle.</p>
+    <div class="bb-list"></div>
+    <div class="bb-sum"><span class="bb-total">&#8377;0</span><span class="bb-save"></span><button type="button" class="btn bb-btn is-soon">Order now</button></div>
+    <div class="bb-hint" role="status" aria-live="polite"></div>
+  </div>
+
   <div class="addon">
     <div><h3>Optional add-on at checkout: 1:1 doubt session</h3><p>Tick it when you buy any kit. 45 minutes on a call: your code, your questions, and deployment help to get the project running and live.</p></div>
     <span class="price">&#8377;100</span>
@@ -241,7 +261,7 @@
   </div>
 
   <h2 class="sec" id="custom">Need something more specific?</h2>
-  <p class="sub">Beyond the ready-made kits, we also do custom work. Both options are quote-based: the price depends on your project.</p>
+  <p class="sub">Beyond the ready-made kits, we also do custom work. To have a kit changed, choose the customisation option on that kit's page. To get a project built for you, request a quote below. Both are quote-based: the price depends on your project.</p>
   <div class="custom">
     <div class="custom-card">
       <h3>We customise a kit to your needs</h3>
@@ -267,8 +287,8 @@
 
   <div class="quote">
     <h3>How to request a quote</h3>
-    <p>Fill in a short form and we reply on WhatsApp or email with a quote. Nothing is charged when you send it.</p>
-    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScKqFPSfiaE3hiuKUPUtGs3I3p-gKYA1S4pmld5Or0Y327iuQ/viewform?usp=pp_url&entry.1624885240=Customise+a+kit+%28quote-based%29" target="_blank" rel="noopener">Request a kit customisation</a> &nbsp; <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfjTr3OsjJJpt-QjNSpzv1dwZGIF39vCfntMzTmblBUkk5plg/viewform" target="_blank" rel="noopener">Request a project built from scratch</a></p>
+    <p>Tell us about the project you want built in a short form, and we reply on WhatsApp or email with a quote. Nothing is charged when you send it.</p>
+    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfjTr3OsjJJpt-QjNSpzv1dwZGIF39vCfntMzTmblBUkk5plg/viewform" target="_blank" rel="noopener">Request a project built from scratch</a></p>
   </div>
 
   <div class="honest">
