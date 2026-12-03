@@ -84,3 +84,12 @@
   });
   list.addEventListener("change", render); render();
 })();
+
+/* Cloudflare Web Analytics (pages.dev only, no individual tracking) */
+if (location.hostname === 'projectkits.pages.dev') {
+  var cfb = document.createElement('script');
+  cfb.type = 'module';
+  cfb.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  cfb.setAttribute('data-cf-beacon', '{"token": "c543c482303a40908574c3629c79f91a"}');
+  document.head.appendChild(cfb);
+}
