@@ -87,7 +87,11 @@
     };
   });
 
-  if (!token) { $("badLink").classList.remove("hide"); return; }
+  if (!token) {
+    $("lede").textContent = "Tell us how the kit or the work was for you. A few honest words help the next student decide.";
+    $("f").classList.remove("hide");
+    return;
+  }
   fetch(API + "/api/review-info?t=" + encodeURIComponent(token))
     .then(function (r) { return r.json(); })
     .then(function (d) {
@@ -106,7 +110,7 @@
     fetch(API + "/api/reviews", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ t: token, rating: rating, comment: $("comment").value, name: $("name").value, show_ok: $("showOk").checked })
+      body: JSON.stringify({ t: token || "", rating: rating, comment: $("comment").value, name: $("name").value, show_ok: $("showOk").checked })
     })
       .then(function (r) { return r.json(); })
       .then(function (d) {
