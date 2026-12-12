@@ -358,9 +358,9 @@
     if (/^(hi|hello|hey|namaste|good morning|good evening)\b/.test(t))
       return { kind:"greeting", reply:"Hi! I am the ProjectKits assistant. I can tell you about any of our project kits, the prices, the bundles, or help with a project you already started. What are you working on?" };
     if (/\b(thank you|thanks|thank)\b/.test(t))
-      return { kind:"thanks", reply: STATE.phone ? "Happy to help. Pooja will call you back on " + STATE.phone + "." : "Happy to help." };
+      return { kind:"thanks", reply: STATE.phone ? "Happy to help. We will call you back on " + STATE.phone + "." : "Happy to help." };
     if (/^(bye|goodbye|that s all|thats all|nothing else|no thanks)\b/.test(t))
-      return { kind:"bye", reply: STATE.phone ? "No problem. Pooja will call you back on " + STATE.phone + "." : "No problem. If you want a callback, tell me your name and number, or email projectkits.official@gmail.com." };
+      return { kind:"bye", reply: STATE.phone ? "No problem. We will call you back on " + STATE.phone + "." : "No problem. If you want a callback, tell me your name and number, or email projectkits.official@gmail.com." };
     if (buyingIntent(text)) return { kind:"contact", reply:"Sure, I can do that." };
     return null;
   }
@@ -385,7 +385,7 @@
     window.__lastPayload = body;
 
     $("savedTitle").textContent = "Saved, " + STATE.name + ".";
-    $("savedText").innerHTML = "Number we have: <b>" + esc(STATE.phone) + "</b>. Pooja will call you back on it." +
+    $("savedText").innerHTML = "Number we have: <b>" + esc(STATE.phone) + "</b>. We will call you back on it." +
       "<br>You can also email <a href='" + MAILTO + "'>projectkits.official@gmail.com</a>.";
     $("saved").classList.remove("hidden");
     $("saved").scrollIntoView({ block:"center", behavior:"smooth" });
@@ -421,7 +421,7 @@
         STATE.name = name;
         STATE.step = "phone";
         await sleep(replyDelay); setMic("");
-        say("Thanks " + name + ". What is the best phone number for Pooja to call you on? Ten digits is fine.");
+        say("Thanks " + name + ". What is the best phone number for us to call you on? Ten digits is fine.");
         return;
       }
       if (ans && ans.kind !== "thanks") {
@@ -442,7 +442,7 @@
         STATE.phone = phone;
         STATE.step = "chat";
         await sleep(replyDelay); setMic("");
-        say("Got it. Saving that for Pooja now: " + STATE.name + ", " + phone +
+        say("Got it. Saving that now: " + STATE.name + ", " + phone +
             (STATE.need ? ", about " + STATE.need.replace(/^Asked about /, "") : "") + ".");
         await sleep(900);
         save();
@@ -453,7 +453,7 @@
         await sleep(replyDelay); setMic("");
         say(ans.reply);
         await sleep(600);
-        say("What is the best phone number for Pooja to call you on?", { speak:false });
+        say("What is the best phone number for us to call you on?", { speak:false });
         return;
       }
       await sleep(replyDelay); setMic("");
@@ -470,7 +470,7 @@
       if (ans.kind === "bye" || ans.kind === "thanks") return;
     } else {
       if (!STATE.need) STATE.need = text.slice(0, 160);
-      say("I have noted that down. I can answer questions about the kits, prices, bundles, the doubt session, or help finishing a project. If it is something else, give me your name and number and Pooja will get back to you.");
+      say("I have noted that down. I can answer questions about the kits, prices, bundles, the doubt session, or help finishing a project. If it is something else, give me your name and number and we will get back to you.");
       STATE.offered = true;
     }
 
