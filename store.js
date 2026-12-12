@@ -20,7 +20,7 @@
       var addons = [];
       if (picked.doubt) addons.push("doubt");
       if (picked.report) addons.push("report");
-      var url = "/start.html?kit=" + encodeURIComponent(key) + (addons.length ? "&addons=" + addons.join(",") : "");
+      var url = "start.html?kit=" + encodeURIComponent(key) + (addons.length ? "&addons=" + addons.join(",") : "");
       return { total: total, url: url };
     }
 
@@ -79,7 +79,7 @@
   }
   btn.addEventListener("click", function () {
     var r = calc(); if (!r.picked.length) { hint.textContent = "Tick at least one kit first."; return; }
-    var u = "/start.html?kits=" + r.picked.join(",") + "&total=" + r.total;
+    var u = "start.html?kits=" + r.picked.join(",") + "&total=" + r.total;
     location.href = u;
   });
   list.addEventListener("change", render); render();
