@@ -70,8 +70,8 @@
       <label class="f" for="kit">Which kit?</label>
       <select id="kit"></select>
       <div class="addons">
-        <label><input type="checkbox" data-addon="doubt"> <span>1:1 doubt session, 45 minutes with deployment help <b>(+&#8377;100)</b></span></label>
-        <label><input type="checkbox" data-addon="report"> <span>Report, PPT and review practice <b>(+&#8377;200)</b></span></label>
+        <label><input type="checkbox" data-addon="doubt" checked> <span>1:1 doubt session, 45 minutes with deployment help <b>(+&#8377;100)</b></span></label>
+        <label><input type="checkbox" data-addon="report" checked> <span>Report, PPT and review practice <b>(+&#8377;200)</b></span></label>
       </div>
       <p class="total" id="total"></p>
     </div>
@@ -172,10 +172,12 @@
   }
   var preKit = params.get("kit");
   if (preKit && cfg.products[preKit]) kitSel.value = preKit;
-  var preAddons = (params.get("addons") || "").split(",");
-  Array.prototype.forEach.call(document.querySelectorAll("input[data-addon]"), function (c) {
-    if (preAddons.indexOf(c.getAttribute("data-addon")) > -1) c.checked = true;
-  });
+  if (params.has("addons")) {
+    var preAddons = (params.get("addons") || "").split(",");
+    Array.prototype.forEach.call(document.querySelectorAll("input[data-addon]"), function (c) {
+      c.checked = preAddons.indexOf(c.getAttribute("data-addon")) > -1;
+    });
+  }
   var preKits = (params.get("kits") || "").split(",").filter(Boolean);
   if (preKits.length) {
     var names = preKits.map(function (k) { return cfg.products[k] ? cfg.products[k].name : k; });
