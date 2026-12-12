@@ -17,25 +17,25 @@
         if (c.checked) picked[c.getAttribute("data-addon")] = true;
       });
       var total = p.price + (picked.doubt ? cfg.addons.doubt : 0) + (picked.report ? cfg.addons.report : 0);
-      var slot = picked.doubt && picked.report ? "both" : picked.doubt ? "doubt" : picked.report ? "report" : "kit";
-      var links = p.links || {};
-      var url = isUrl(links[slot]) ? links[slot].trim() : isUrl(links.page) ? links.page.trim() : "";
+      var addons = [];
+      if (picked.doubt) addons.push("doubt");
+      if (picked.report) addons.push("report");
+      var url = "/start.html?kit=" + encodeURIComponent(key) + (addons.length ? "&addons=" + addons.join(",") : "");
       return { total: total, url: url };
     }
 
     function render() {
       var s = state();
-      var isForm = /docs\.google\.com\/forms/.test(s.url);
-      btn.textContent = (isForm ? "Order now \u00B7 " : "Buy now \u00B7 ") + inr(s.total);
+      btn.textContent = "Order now \u00B7 " + inr(s.total);
       btn.classList.toggle("is-soon", !s.url);
       btn.setAttribute("aria-disabled", s.url ? "false" : "true");
-      if (note) note.textContent = !s.url ? "Payments opening soon. Nothing is charged yet." : isForm ? "Opens our order form. Nothing is charged there; we message you the payment details." : "";
+      if (note) note.textContent = !s.url ? "Payments opening soon. Nothing is charged yet." : "Opens our order form. Nothing is charged there; we message you the payment details.";
     }
 
     btn.addEventListener("click", function () {
       var s = state();
       if (!s.url) { if (note) note.textContent = "Payments opening soon. The store is not open yet, so no payment can be made."; return; }
-      window.open(s.url, "_blank", "noopener");
+      location.href = s.url;
     });
     box.querySelectorAll("input[data-addon]").forEach(function (c) { c.addEventListener("change", render); });
     render();
@@ -79,8 +79,8 @@
   }
   btn.addEventListener("click", function () {
     var r = calc(); if (!r.picked.length) { hint.textContent = "Tick at least one kit first."; return; }
-    var u = b.formUrl; r.picked.forEach(function (k) { u += "&" + b.kitField + "=" + encodeURIComponent(b.labels[k]).replace(/%20/g, "+"); });
-    window.open(u, "_blank", "noopener");
+    var u = "/start.html?kits=" + r.picked.join(",") + "&total=" + r.total;
+    location.href = u;
   });
   list.addEventListener("change", render); render();
 })();
