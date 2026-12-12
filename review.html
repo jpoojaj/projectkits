@@ -90,17 +90,17 @@
   if (!token) {
     $("lede").textContent = "Tell us how the kit or the work was for you. A few honest words help the next student decide.";
     $("f").classList.remove("hide");
-    return;
+  } else {
+    fetch(API + "/api/review-info?t=" + encodeURIComponent(token))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error("bad");
+        $("lede").textContent = "Thanks for ordering" + (d.firstName ? ", " + d.firstName : "") + ". A few honest words help the next student decide.";
+        $("kitLine").textContent = d.kit || "";
+        $("f").classList.remove("hide");
+      })
+      .catch(function () { $("badLink").classList.remove("hide"); });
   }
-  fetch(API + "/api/review-info?t=" + encodeURIComponent(token))
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (!d || !d.ok) throw new Error("bad");
-      $("lede").textContent = "Thanks for ordering" + (d.firstName ? ", " + d.firstName : "") + ". A few honest words help the next student decide.";
-      $("kitLine").textContent = d.kit || "";
-      $("f").classList.remove("hide");
-    })
-    .catch(function () { $("badLink").classList.remove("hide"); });
 
   $("f").onsubmit = function (ev) {
     ev.preventDefault();
