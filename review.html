@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leave a review · ProjectKits</title>
+<style>
+  :root { --bg:#faf7f1; --ink:#1c1917; --orange:#c2410c; --soft:#ffedd5; --line:#e7e0d6; --muted:#78716c; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { display:flex; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); }
+  .brand { font-weight:800; font-size:21px; letter-spacing:-.5px; text-decoration:none; color:var(--ink); }
+  .brand .k { color:var(--orange); }
+  main { max-width:560px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:27px; line-height:1.2; letter-spacing:-.6px; margin:0 0 8px; }
+  .lede { color:#57534e; margin:0 0 6px; }
+  .kit { color:var(--muted); font-size:14px; margin:0 0 22px; }
+  label.f { display:block; font-size:13.5px; font-weight:700; color:#44403c; margin:18px 0 7px; }
+  .stars { display:flex; gap:6px; }
+  .stars button { background:#fff; border:1px solid var(--line); border-radius:12px; font-size:26px; line-height:1; color:#d6d3d1; padding:8px 12px; }
+  .stars button.on { color:var(--orange); border-color:var(--orange); background:#fff7ed; }
+  input[type=text], textarea { width:100%; font:inherit; padding:13px 14px; border:1px solid var(--line); border-radius:13px; background:#fff; color:var(--ink); }
+  textarea { min-height:120px; resize:vertical; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:18px 0 0; font-size:14.5px; color:#44403c; }
+  .check input { width:19px; height:19px; margin-top:2px; accent-color:var(--orange); }
+  button.send { width:100%; margin-top:22px; padding:16px; border:0; border-radius:14px; background:var(--orange); color:#fff; font-weight:800; font-size:17px; }
+  .err { color:#b91c1c; font-size:14.5px; margin-top:14px; }
+  .done { text-align:center; padding:30px 0; }
+  .done h2 { font-size:26px; margin:0 0 10px; }
+  .done p { color:#57534e; }
+  .hide { display:none !important; }
+  footer { border-top:1px solid var(--line); padding:22px 20px 40px; text-align:center; color:var(--muted); font-size:14px; }
+  footer a { color:var(--orange); font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span>Project</span><span class="k">Kits</span></a></header>
+<main>
+  <h1>How was your order?</h1>
+  <p class="lede" id="lede">A few honest words help the next student decide.</p>
+  <p class="kit" id="kitLine"></p>
+
+  <form id="f" class="hide">
+    <label class="f">Your rating</label>
+    <div class="stars" id="stars">
+      <button type="button" data-r="1">&#9733;</button>
+      <button type="button" data-r="2">&#9733;</button>
+      <button type="button" data-r="3">&#9733;</button>
+      <button type="button" data-r="4">&#9733;</button>
+      <button type="button" data-r="5">&#9733;</button>
+    </div>
+    <label class="f" for="comment">What worked, and what could be better?</label>
+    <textarea id="comment" placeholder="The code, the explanation, the help you got, anything that was missing…"></textarea>
+    <label class="f" for="name">Your name (optional)</label>
+    <input id="name" type="text" autocomplete="name" placeholder="First name is enough">
+    <label class="check"><input type="checkbox" id="showOk" checked> <span>You can show my review on the ProjectKits home page.</span></label>
+    <button class="send" id="send" type="submit">Send my review</button>
+    <p class="err" id="err" hidden></p>
+  </form>
+
+  <div class="done hide" id="done">
+    <h2>Thank you!</h2>
+    <p>Your review is saved. If you allowed it, it will show on the home page.</p>
+    <p><a href="index.html" style="color:var(--orange);font-weight:700;text-decoration:none">Back to ProjectKits</a></p>
+  </div>
+
+  <div class="done hide" id="badLink">
+    <h2>This link is not valid</h2>
+    <p>If you got this link from us, reply to that message and we will send a new one.</p>
+  </div>
+</main>
+<footer>Questions? <a href="mailto:projectkits.official@gmail.com">projectkits.official@gmail.com</a></footer>
+<script>
+(function () {
+  var API = "https://projectkits-api.projectkits-official.workers.dev";
+  var $ = function (id) { return document.getElementById(id); };
+  var token = new URLSearchParams(location.search).get("t") || "";
+  var rating = 0;
+
+  Array.prototype.forEach.call(document.querySelectorAll("#stars button"), function (b) {
+    b.onclick = function () {
+      rating = Number(b.getAttribute("data-r"));
+      Array.prototype.forEach.call(document.querySelectorAll("#stars button"), function (x) {
+        x.classList.toggle("on", Number(x.getAttribute("data-r")) <= rating);
+      });
+    };
+  });
+
+  if (!token) { $("badLink").classList.remove("hide"); return; }
+  fetch(API + "/api/review-info?t=" + encodeURIComponent(token))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.ok) throw new Error("bad");
+      $("lede").textContent = "Thanks for ordering" + (d.firstName ? ", " + d.firstName : "") + ". A few honest words help the next student decide.";
+      $("kitLine").textContent = d.kit || "";
+      $("f").classList.remove("hide");
+    })
+    .catch(function () { $("badLink").classList.remove("hide"); });
+
+  $("f").onsubmit = function (ev) {
+    ev.preventDefault();
+    $("err").hidden = true;
+    if (!rating) { $("err").textContent = "Pick a star rating first."; $("err").hidden = false; return; }
+    var btn = $("send"); btn.disabled = true; btn.textContent = "Sending…";
+    fetch(API + "/api/reviews", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ t: token, rating: rating, comment: $("comment").value, name: $("name").value, show_ok: $("showOk").checked })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error("bad");
+        $("f").classList.add("hide");
+        $("done").classList.remove("hide");
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Send my review";
+        $("err").textContent = "That did not go through. Please try again.";
+        $("err").hidden = false;
+      });
+  };
+})();
+</script>
+</body>
+</html>
